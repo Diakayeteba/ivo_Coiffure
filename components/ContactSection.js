@@ -52,9 +52,16 @@ export default function ContactSection({
                   {t.contact.address}
                 </dt>
                 <dd className="mt-2 text-base text-accent">
-                  {SALON.addressLine}
-                  <br />
-                  {SALON.city}
+                  <a
+                    href={SALON.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-secondary"
+                  >
+                    {SALON.addressLine}
+                    <br />
+                    {SALON.city}
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -106,6 +113,16 @@ export default function ContactSection({
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen
                   />
+                </div>
+                <div className="border-t border-primary/5 px-5 py-3">
+                  <a
+                    href={SALON.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-secondary transition hover:text-primary"
+                  >
+                    {t.contact.openMaps} →
+                  </a>
                 </div>
               </div>
             </FadeIn>

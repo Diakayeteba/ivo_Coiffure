@@ -8,7 +8,7 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import ContactSection from "@/components/ContactSection";
-import { SALON, UNSPLASH } from "@/lib/constants";
+import { LOGO, SALON } from "@/lib/constants";
 import { siteUrl } from "@/lib/site";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "HairSalon",
     name: SALON.name,
-    image: UNSPLASH.hero,
+    image: `${siteUrl}${LOGO.src}`,
     telephone: SALON.phoneTel,
     address: {
       "@type": "PostalAddress",
@@ -26,6 +26,12 @@ export default function Home() {
       addressLocality: "Bamako",
       addressCountry: "ML",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: SALON.latitude,
+      longitude: SALON.longitude,
+    },
+    hasMap: SALON.mapUrl,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import Container from "@/components/Container";
-import { SALON } from "@/lib/constants";
+import { LOGO, SALON } from "@/lib/constants";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -12,15 +12,13 @@ export default function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-[1.2fr_minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="relative h-11 w-11 overflow-hidden rounded-full ring-2 ring-secondary/60">
-                <Image src="/logo/logo-mark.svg" alt="" width={44} height={44} />
-              </span>
-              <div>
-                <p className="font-display text-lg font-semibold">{SALON.name}</p>
-                <p className="text-xs uppercase tracking-[0.22em] text-secondary">Bamako</p>
-              </div>
-            </div>
+            <Image
+              src={LOGO.src}
+              alt={SALON.shortName}
+              width={LOGO.width}
+              height={LOGO.height}
+              className="h-12 w-auto object-contain"
+            />
             <p className="mt-4 max-w-sm text-sm text-surface/75">{t.footer.tagline}</p>
           </div>
 
@@ -54,9 +52,16 @@ export default function Footer() {
             <p className="text-sm font-semibold text-secondary">{t.footer.hoursTitle}</p>
             <p className="mt-4 text-sm text-surface/80">{SALON.hours}</p>
             <p className="mt-3 text-sm text-surface/80">
-              {SALON.addressLine}
-              <br />
-              {SALON.city}
+              <a
+                href={SALON.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-secondary"
+              >
+                {SALON.addressLine}
+                <br />
+                {SALON.city}
+              </a>
             </p>
             <div className="mt-4 flex gap-3">
               <a
